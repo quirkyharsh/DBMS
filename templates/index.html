@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Record Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Student Record Management System</h1>
+        
+        <!-- Add Student Form -->
+        <div class="form-container box">
+            <h2>Add New Student</h2>
+            <form action="/add" method="POST">
+                <input type="number" name="id" placeholder="Student ID" required>
+                <input type="text" name="name" placeholder="Full Name" required>
+                <input type="number" name="age" placeholder="Age" required>
+                <input type="text" name="course" placeholder="Course Name" required>
+                <button type="submit" class="btn-add">Add Student</button>
+            </form>
+        </div>
+
+        <!-- Search Student -->
+        <div class="search-container box">
+            <h2>Search Student</h2>
+            <form action="/" method="GET" class="search-form">
+                <input type="number" name="search_id" placeholder="Enter ID to search" required>
+                <button type="submit" class="btn-search">Search</button>
+                <a href="/" class="btn-clear">Clear Query</a>
+            </form>
+        </div>
+
+        <!-- Display Students Table -->
+        <div class="table-container box">
+            <h2>Student Details</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Course</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student['id'] }}</td>
+                        <td>{{ student['name'] }}</td>
+                        <td>{{ student['age'] }}</td>
+                        <td>{{ student['course'] }}</td>
+                        <td>
+                            <a href="/delete/{{ student['id'] }}" class="btn-delete" onclick="return confirm('Are you sure you want to delete this student?')">Delete</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" style="text-align: center;">No records found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
